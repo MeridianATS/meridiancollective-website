@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian Collective — The navigational layer for senior talent</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:       #F5F3EE;
+    --surface:  #FFFFFF;
+    --border:   #E4E0D8;
+    --text:     #1A1714;
+    --muted:    #6B6560;
+    --subtle:   #9C9690;
+    --amber:    #C8861A;
+    --amber-bg: #FDF6E8;
+    --serif:    'Georgia', 'Times New Roman', serif;
+    --sans:     -apple-system, 'Segoe UI', Arial, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(245,243,238,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 17px; font-weight: 700;
+    color: var(--text); letter-spacing: -.2px;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--amber); }
+  .nav-links {
+    display: flex; gap: 32px; align-items: center;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 14px; color: var(--muted);
+    text-decoration: none; font-weight: 500;
+    transition: color .15s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    display: flex; gap: 10px; align-items: center;
+  }
+  .btn-ghost {
+    font-size: 13px; font-weight: 600; color: var(--muted);
+    background: none; border: 1px solid var(--border);
+    padding: 8px 18px; border-radius: 6px; cursor: pointer;
+    text-decoration: none; transition: all .15s;
+  }
+  .btn-ghost:hover { border-color: var(--text); color: var(--text); }
+  .btn-primary {
+    font-size: 13px; font-weight: 700; color: #FFFFFF;
+    background: var(--text); border: none;
+    padding: 9px 20px; border-radius: 6px; cursor: pointer;
+    text-decoration: none; transition: background .15s;
+  }
+  .btn-primary:hover { background: #2A2420; }
+
+  /* ── HERO ── */
+  .hero {
+    max-width: 860px; margin: 0 auto;
+    padding: 100px 5% 90px;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 600; color: var(--amber);
+    letter-spacing: .08em; text-transform: uppercase;
+    background: var(--amber-bg); border: 1px solid #EDD8A0;
+    padding: 5px 14px; border-radius: 20px;
+    margin-bottom: 36px;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 6px; height: 6px;
+    border-radius: 50%; background: var(--amber);
+  }
+  .hero-h1 {
+    font-family: var(--serif);
+    font-size: clamp(42px, 6vw, 68px);
+    font-weight: 400; line-height: 1.12;
+    letter-spacing: -.5px; color: var(--text);
+    margin-bottom: 24px;
+  }
+  .hero-h1 em { font-style: italic; color: var(--amber); }
+  .hero-sub {
+    font-size: 18px; color: var(--muted);
+    line-height: 1.7; max-width: 560px;
+    margin: 0 auto 44px;
+  }
+  .hero-actions {
+    display: flex; gap: 12px; justify-content: center; align-items: center;
+    flex-wrap: wrap;
+  }
+  .btn-hero-primary {
+    font-size: 15px; font-weight: 700; color: #FFFFFF;
+    background: var(--text);
+    padding: 14px 32px; border-radius: 8px;
+    border: none; cursor: pointer; text-decoration: none;
+    transition: background .15s;
+  }
+  .btn-hero-primary:hover { background: #2A2420; }
+  .btn-hero-ghost {
+    font-size: 15px; font-weight: 500; color: var(--muted);
+    background: none; border: none; cursor: pointer;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 6px;
+    transition: color .15s;
+  }
+  .btn-hero-ghost:hover { color: var(--text); }
+  .hero-note {
+    margin-top: 20px; font-size: 12px; color: var(--subtle);
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 100%; height: 1px;
+    background: var(--border);
+  }
+
+  /* ── INTRO ── */
+  .intro {
+    max-width: 1100px; margin: 0 auto;
+    padding: 72px 5%;
+    display: grid; grid-template-columns: 1.4fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .intro-h2 {
+    font-family: var(--serif);
+    font-size: 32px; font-weight: 400;
+    line-height: 1.35; color: var(--text);
+    margin-bottom: 20px;
+  }
+  .intro-p {
+    font-size: 16px; color: var(--muted);
+    line-height: 1.75;
+  }
+  .intro-stats {
+    display: flex; flex-direction: column; gap: 28px;
+  }
+  .intro-stat {}
+  .intro-stat-n {
+    font-family: var(--serif);
+    font-size: 44px; font-weight: 700; color: var(--text);
+    line-height: 1;
+  }
+  .intro-stat-n span { font-size: 24px; color: var(--amber); }
+  .intro-stat-l {
+    font-size: 13px; color: var(--muted);
+    margin-top: 5px; line-height: 1.5;
+  }
+  .intro-stat-divider {
+    width: 32px; height: 1px; background: var(--border);
+  }
+
+  /* ── PRODUCTS ── */
+  .products {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 72px 5%;
+  }
+  .products-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 11px; font-weight: 700; color: var(--subtle);
+    letter-spacing: .14em; text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+  .products-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .prod-card {
+    background: var(--surface);
+    padding: 36px 32px;
+    position: relative;
+    transition: background .15s;
+  }
+  .prod-card:hover { background: #FDFCF8; }
+  .prod-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: var(--amber);
+  }
+  .prod-tag {
+    font-size: 11px; font-weight: 700; color: var(--amber);
+    letter-spacing: .1em; text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .prod-name {
+    font-family: var(--serif);
+    font-size: 22px; font-weight: 400;
+    color: var(--text); line-height: 1.3;
+    margin-bottom: 12px;
+  }
+  .prod-desc {
+    font-size: 14px; color: var(--muted);
+    line-height: 1.7; margin-bottom: 24px;
+  }
+  .prod-link {
+    font-size: 13px; font-weight: 600; color: var(--text);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 6px;
+    transition: gap .15s;
+  }
+  .prod-link:hover { gap: 10px; }
+
+  /* ── THESIS ── */
+  .thesis {
+    max-width: 760px; margin: 0 auto;
+    padding: 88px 5%;
+    text-align: center;
+  }
+  .thesis-h2 {
+    font-family: var(--serif);
+    font-size: clamp(26px, 3.5vw, 40px);
+    font-weight: 400; line-height: 1.35;
+    color: var(--text); margin-bottom: 24px;
+  }
+  .thesis-h2 em { font-style: italic; color: var(--amber); }
+  .thesis-p {
+    font-size: 16px; color: var(--muted);
+    line-height: 1.8; margin-bottom: 16px;
+  }
+
+  /* ── INSIGHTS ── */
+  .insights {
+    background: var(--text);
+    padding: 72px 5%;
+  }
+  .insights-inner { max-width: 1100px; margin: 0 auto; }
+  .insights .section-label { color: rgba(255,255,255,.35); margin-bottom: 40px; }
+  .insights-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .insight-card {
+    border-top: 1px solid rgba(255,255,255,.1);
+    padding-top: 24px;
+  }
+  .insight-cat {
+    font-size: 10px; font-weight: 700; color: var(--amber);
+    letter-spacing: .1em; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .insight-title {
+    font-family: var(--serif);
+    font-size: 17px; color: rgba(255,255,255,.85);
+    line-height: 1.55; margin-bottom: 16px;
+  }
+  .insight-meta {
+    font-size: 12px; color: rgba(255,255,255,.3);
+    margin-bottom: 14px;
+  }
+  .insight-link {
+    font-size: 12px; font-weight: 600; color: var(--amber);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 5px;
+    transition: gap .15s;
+  }
+  .insight-link:hover { gap: 9px; }
+
+  /* ── CTA STRIP ── */
+  .cta-strip {
+    background: var(--bg);
+    padding: 80px 5%;
+    border-top: 1px solid var(--border);
+  }
+  .cta-inner {
+    max-width: 700px; margin: 0 auto;
+    text-align: center;
+  }
+  .cta-h2 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 400; color: var(--text);
+    line-height: 1.3; margin-bottom: 16px;
+  }
+  .cta-sub {
+    font-size: 16px; color: var(--muted);
+    line-height: 1.7; margin-bottom: 36px;
+  }
+  .cta-form {
+    display: flex; gap: 10px; justify-content: center;
+    flex-wrap: wrap;
+  }
+  .cta-input {
+    flex: 1; min-width: 240px; max-width: 320px;
+    padding: 13px 18px; font-size: 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px; background: var(--surface);
+    color: var(--text); outline: none;
+    transition: border-color .15s;
+    font-family: var(--sans);
+  }
+  .cta-input:focus { border-color: var(--text); }
+  .cta-input::placeholder { color: var(--subtle); }
+  .btn-cta {
+    padding: 13px 28px; font-size: 14px; font-weight: 700;
+    color: #fff; background: var(--text); border: none;
+    border-radius: 8px; cursor: pointer;
+    transition: background .15s; white-space: nowrap;
+  }
+  .btn-cta:hover { background: #2A2420; }
+  .cta-note {
+    margin-top: 14px; font-size: 12px; color: var(--subtle);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 40px 5%;
+  }
+  .footer-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 20px;
+  }
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 15px; font-weight: 700;
+    color: var(--text); text-decoration: none;
+  }
+  .footer-logo span { color: var(--amber); }
+  .footer-links {
+    display: flex; gap: 24px; list-style: none;
+  }
+  .footer-links a {
+    font-size: 13px; color: var(--muted);
+    text-decoration: none; transition: color .15s;
+  }
+  .footer-links a:hover { color: var(--text); }
+  .footer-copy {
+    font-size: 12px; color: var(--subtle);
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#" class="nav-logo">Meridian<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#insights">Insights</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="#early-access" class="btn-ghost">Learn more</a>
+    <a href="#early-access" class="btn-primary">Request access</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-eyebrow">Now in private beta · November 2026 launch</div>
+  <h1 class="hero-h1">
+    The navigational layer<br>
+    for <em>senior talent.</em>
+  </h1>
+  <p class="hero-sub">
+    We build the intelligence infrastructure that maps where a professional stands today — and navigates them toward the mandate they're capable of holding.
+  </p>
+  <div class="hero-actions">
+    <a href="#early-access" class="btn-hero-primary">Request early access</a>
+    <a href="#products" class="btn-hero-ghost">See our products <span>→</span></a>
+  </div>
+  <p class="hero-note">No commitment required · We respond within 48 hours</p>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── INTRO ── -->
+<section class="intro" id="about">
+  <div>
+    <h2 class="intro-h2">Intelligence that knows where you are — and where you're going.</h2>
+    <p class="intro-p">
+      Meridian Collective is building the first integrated talent intelligence platform purpose-built for senior hiring. Not another ATS. Not another assessment tool. A unified intelligence layer — from candidate profiling to CXO assessment to end-to-end hiring workflow — that finally speaks the same language across the full talent lifecycle.
+    </p>
+  </div>
+  <div class="intro-stats">
+    <div class="intro-stat">
+      <div class="intro-stat-n">3<span> products</span></div>
+      <div class="intro-stat-l">One unified platform. Built to compound intelligence across every hire.</div>
+    </div>
+    <div class="intro-stat-divider"></div>
+    <div class="intro-stat">
+      <div class="intro-stat-n">13<span> modules</span></div>
+      <div class="intro-stat-l">The Atlas intelligence engine powering everything above it.</div>
+    </div>
+    <div class="intro-stat-divider"></div>
+    <div class="intro-stat">
+      <div class="intro-stat-n">Nov<span> '26</span></div>
+      <div class="intro-stat-l">Target launch. We're onboarding design partners now.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── PRODUCTS ── -->
+<section class="products" id="products">
+  <div class="products-inner">
+    <div class="section-label">The platform</div>
+    <div class="products-grid">
+
+      <div class="prod-card">
+        <div class="prod-tag">Atlas Core</div>
+        <h3 class="prod-name">Profile intelligence engine</h3>
+        <p class="prod-desc">
+          The foundational layer. 13 intelligence modules that extract, score, and map professional capability — from signal extraction to career trajectory, from dimension scoring to benchmark positioning.
+        </p>
+        <a href="#" class="prod-link">Learn more <span>→</span></a>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-tag">Atlas Select</div>
+        <h3 class="prod-name">CXO assessment platform</h3>
+        <p class="prod-desc">
+          Deep intelligence for board, C-suite, and VP-level mandates. Reference benchmarking, adjudication scoring, compensation positioning, and mandate alignment — built for the hires that define organisations.
+        </p>
+        <a href="#" class="prod-link">Learn more <span>→</span></a>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-tag">Meridian ATS</div>
+        <h3 class="prod-name">Intelligence-first hiring</h3>
+        <p class="prod-desc">
+          The end-to-end talent workflow built on real intelligence scores — not gut instinct. From requisition to offer, every decision is anchored in data that compounds across every hire you make.
+        </p>
+        <a href="#" class="prod-link">Learn more <span>→</span></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── THESIS ── -->
+<section class="thesis">
+  <h2 class="thesis-h2">
+    Every senior hire has a <em>meridian</em> —<br>
+    the point where current capability<br>
+    meets aspirational mandate.
+  </h2>
+  <p class="thesis-p">
+    Most hiring processes ignore it. They optimise for credentials, for pedigree, for pattern-matching against the last person in the role. We built Meridian Collective to change that — to give organisations the intelligence infrastructure to navigate talent with precision, not chance.
+  </p>
+  <p class="thesis-p">
+    We're not replacing the human judgement at the heart of great hiring. We're giving it something it's never had before: a map.
+  </p>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── INSIGHTS ── -->
+<section class="insights" id="insights">
+  <div class="insights-inner">
+    <div class="section-label">Latest thinking</div>
+    <div class="insights-grid">
+
+      <div class="insight-card">
+        <div class="insight-cat">Leadership intelligence</div>
+        <h3 class="insight-title">Why 72% of senior hires underperform — and what the data tells us about why</h3>
+        <div class="insight-meta">8 min read · Meridian Research</div>
+        <a href="#" class="insight-link">Read the report <span>→</span></a>
+      </div>
+
+      <div class="insight-card">
+        <div class="insight-cat">CXO assessment</div>
+        <h3 class="insight-title">The capability gap: mapping what boards ask for versus what they actually need</h3>
+        <div class="insight-meta">6 min read · Atlas Select</div>
+        <a href="#" class="insight-link">Read the article <span>→</span></a>
+      </div>
+
+      <div class="insight-card">
+        <div class="insight-cat">Talent intelligence</div>
+        <h3 class="insight-title">Navigational intelligence: the missing layer in modern executive search</h3>
+        <div class="insight-meta">5 min read · Meridian Collective</div>
+        <a href="#" class="insight-link">Read the piece <span>→</span></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── EARLY ACCESS CTA ── -->
+<section class="cta-strip" id="early-access">
+  <div class="cta-inner">
+    <h2 class="cta-h2">Join us before we launch.</h2>
+    <p class="cta-sub">
+      We're onboarding a small number of design partners ahead of our November 2026 launch. If you're an enterprise talent leader, executive search firm, or board-level hiring organisation — we'd like to talk.
+    </p>
+    <div class="cta-form">
+      <input type="email" class="cta-input" placeholder="your@organisation.com">
+      <button class="btn-cta">Request access</button>
+    </div>
+    <p class="cta-note">We'll respond within 48 hours. No sales pitch — just a conversation.</p>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <a href="#" class="footer-logo">Meridian<span>.</span></a>
+    <ul class="footer-links">
+      <li><a href="#">Products</a></li>
+      <li><a href="#">Insights</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Careers</a></li>
+      <li><a href="#">Privacy</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <span class="footer-copy">© Meridian Collective 2026</span>
+  </div>
+</footer>
+
+</body>
+</html>
